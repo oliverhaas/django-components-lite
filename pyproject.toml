@@ -27,11 +27,11 @@ Issues = "https://github.com/oliverhaas/django-components-lite/issues"
 [dependency-groups]
 dev = [
   "mypy==2.4.1",
-  "pre-commit==4.6.0",
-  "pytest==9.0.3",
-  "pytest-asyncio==1.3.0",
+  "pre-commit==4.7.0",
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
   "pytest-cov==7.1.0",
-  "pytest-django==4.12.0",
+  "pytest-django==4.14.0",
   "pytest-xdist==3.8.0",
   "ruff==0.17.6",
   "ty==1.1.0",
