@@ -351,7 +351,7 @@ class FillNode(BaseNode):
         for layer in context.dicts:
             if "forloop" in layer:
                 layer_copy = layer.copy()
-                layer_copy["forloop"] = layer_copy["forloop"].copy()
+                layer_copy["forloop"] = layer_copy["forloop"].copy()  # ty: ignore[missing-union-attribute]
                 data.extra_context.update(layer_copy)
 
         captured_fills.append(data)

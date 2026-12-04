@@ -17,7 +17,7 @@ from django_components_lite.util.loader import get_component_dirs
 from django_components_lite.util.misc import any_regex_match, no_regex_match
 
 # Tracks directories searched by the finder.
-searched_locations = []
+searched_locations: list[str] = []
 
 
 # Mirrors Django's `FileSystemFinder` but uses `COMPONENTS.dirs` as locations,

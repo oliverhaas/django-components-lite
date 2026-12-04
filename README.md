@@ -102,6 +102,7 @@ A component is a Python class with a template:
 # components/greeting/greeting.py
 from django_components_lite import Component, register
 
+
 @register("greeting")
 class Greeting(Component):
     template_name = "greeting.html"
@@ -273,14 +274,16 @@ Methods:
 ```python
 from django_components_lite import register, registry
 
+
 @register("name")
 class MyComponent(Component): ...
+
 
 # or manually:
 registry.register("name", MyComponent)
 registry.unregister("name")
-registry.get("name")   # component class
-registry.all()         # dict of all registered components
+registry.get("name")  # component class
+registry.all()  # dict of all registered components
 ```
 
 ### Template tags

@@ -26,15 +26,15 @@ Issues = "https://github.com/oliverhaas/django-components-lite/issues"
 
 [dependency-groups]
 dev = [
-  "mypy==1.20.2",
+  "mypy==2.4.1",
   "pre-commit==4.6.0",
   "pytest==9.0.3",
   "pytest-asyncio==1.3.0",
   "pytest-cov==7.1.0",
   "pytest-django==4.12.0",
   "pytest-xdist==3.8.0",
-  "ruff==0.15.12",
-  "ty==0.0.32",
+  "ruff==0.17.6",
+  "ty==1.1.0",
 ]
 benchmark = ["django-components"]
 
@@ -64,6 +64,7 @@ ignore = [
   "ARG",     # Unused arguments (API compat)
   "COM812",  # Conflicts with ruff-format
   "C901",    # Too complex
+  "CPY",     # No per-file copyright notices in this project
   "D",       # Docstrings - will add incrementally
   "E402",    # Module level import not at top of file (Django patterns)
   "E501",    # Line length handled by config
@@ -74,6 +75,7 @@ ignore = [
   "PLR0912", # Too many branches
   "PLR0913", # Too many arguments
   "PLR0915", # Too many statements
+  "PLR0917", # Too many positional arguments, same reasoning as PLR0913
   "PLR2004", # Magic value used in comparison
   "SLF001",  # Private member access
   "TC",      # Move type-only imports under TYPE_CHECKING (stylistic, churny)
@@ -126,7 +128,7 @@ module = "django_components_lite.*"
 disallow_untyped_defs = true
 
 [tool.ty.rules]
-invalid-method-override = "ignore"
+incompatible-method-override = "ignore"
 
 [tool.ty.environment]
 python-version = "3.14"
@@ -141,11 +143,10 @@ include = ["django_components_lite/**"]
 # attributes (e.g. `_dep_tags`, `_cached_template`) and incomplete Django stub
 # coverage (e.g. `Library._protected_tags`, `FileSystemStorage.prefix`).
 [tool.ty.overrides.rules]
-unresolved-attribute = "ignore"
+missing-attribute = "ignore"
 invalid-argument-type = "ignore"
 invalid-assignment = "ignore"
-invalid-return-type = "ignore"
-invalid-overload = "ignore"
+invalid-explicit-return = "ignore"
 # `finders.py` overrides Django's `BaseFinder.list(...)`. ty mis-resolves
 # `list[str]` annotations elsewhere in that class to the method instead of
 # the builtin. mypy handles this correctly.
@@ -155,7 +156,7 @@ invalid-type-form = "ignore"
 include = ["tests/**"]
 
 [tool.ty.overrides.rules]
-unresolved-attribute = "ignore"
+missing-attribute = "ignore"
 invalid-argument-type = "ignore"
 invalid-assignment = "ignore"
 

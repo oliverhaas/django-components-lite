@@ -22,6 +22,7 @@ class Greeting(Component):
     css_file = "greeting.css"
     js_file = "greeting.js"
 
+
 # After
 class Greeting(Component):
     template_name = "greeting.html"
@@ -103,6 +104,7 @@ Lean-out release. Roughly 870 LOC removed (~12% of the package).
 ```python
 import re
 from django.template import base
+
 base.tag_re = re.compile(base.tag_re.pattern, re.DOTALL)
 ```
 

@@ -39,7 +39,7 @@ def snapshot_context(context: Context) -> Context:
 
         ctx_dict_copy = CopiedDict(ctx_dict)
         if "forloop" in ctx_dict:
-            ctx_dict_copy["forloop"] = ctx_dict["forloop"].copy()
+            ctx_dict_copy["forloop"] = ctx_dict["forloop"].copy()  # ty: ignore[missing-union-attribute]
 
             curr_forloop = ctx_dict_copy["forloop"]
             while curr_forloop is not None:
@@ -66,7 +66,7 @@ def snapshot_context(context: Context) -> Context:
             render_ctx_dict_copy["block_context"] = _copy_block_context(render_ctx_dict["block_context"])
 
         if "extends_context" in render_ctx_dict:
-            render_ctx_dict_copy["extends_context"] = render_ctx_dict["extends_context"].copy()
+            render_ctx_dict_copy["extends_context"] = render_ctx_dict["extends_context"].copy()  # ty: ignore[missing-union-attribute]
 
         render_ctx_dict_copy["_djc_snapshot"] = True
         render_ctx_copies.insert(0, render_ctx_dict_copy)
